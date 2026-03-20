@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficiarios - Finanzas</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/categorias.css">
+    <link rel="stylesheet" href="css/beneficiarios.css">
+    <script src="js/api.js"></script>
+</head>
+
+<body>
+    <nav class="glass sidebar">
+        <div class="nav-logo">
+            <h2>FINANZAS</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i>📊</i> Inicio</a></li>
+            <li><a href="categorias.html"><i>🏷️</i> Categorías</a></li>
+            <li><a href="beneficiarios.html" class="active"><i>👥</i> Beneficiarios</a></li>
+            <li><a href="movimientos.html"><i>💸</i> Movimientos</a></li>
+        </ul>
+        <div class="nav-footer">
+            <p id="activeWorkspace" class="workspace-name">Workspace #0</p>
+            <button onclick="auth.logout()" class="btn btn-outline" style="width: 100%;">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="dashboard-header fade-in">
+            <div>
+                <h1>Beneficiarios</h1>
+                <p>Gestiona los destinatarios de tus pagos o ingresos</p>
+            </div>
+            <button id="openModalBtn" class="btn btn-primary">+ Nuevo Beneficiario</button>
+        </header>
+
+        <section class="beneficiary-grid fade-in">
+            <div id="beneficiaryList" class="beneficiary-list">
+                <div class="loader">Cargando beneficiarios...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for New Beneficiary -->
+    <div id="beneficiaryModal" class="modal">
+        <div class="glass modal-content fade-in">
+            <span class="close">&times;</span>
+            <h2 style="margin-bottom: 20px;">Nuevo Beneficiario</h2>
+            <form id="beneficiaryForm">
+                <div class="input-group">
+                    <label for="benNombre">Nombre del Beneficiario</label>
+                    <input type="text" id="benNombre" required placeholder="Ej. Juan Pérez, Supermercado...">
+                </div>
+                <div class="input-group">
+                    <label for="benTipo">Tipo / Descripción Corta</label>
+                    <input type="text" id="benTipo" required placeholder="Ej. Persona, Empresa...">
+                </div>
+                <div id="modalError" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Beneficiario</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/beneficiarios.js"></script>
+</body>
+
+</html>

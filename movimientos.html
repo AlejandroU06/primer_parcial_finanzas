@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimientos - Finanzas</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/categorias.css">
+    <link rel="stylesheet" href="css/movimientos.css">
+    <script src="js/api.js"></script>
+</head>
+
+<body>
+    <nav class="glass sidebar">
+        <div class="nav-logo">
+            <h2>FINANZAS</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i>📊</i> Inicio</a></li>
+            <li><a href="categorias.html"><i>🏷️</i> Categorías</a></li>
+            <li><a href="beneficiarios.html"><i>👥</i> Beneficiarios</a></li>
+            <li><a href="movimientos.html" class="active"><i>💸</i> Movimientos</a></li>
+        </ul>
+        <div class="nav-footer">
+            <p id="activeWorkspace" class="workspace-name">Workspace #0</p>
+            <button onclick="auth.logout()" class="btn btn-outline" style="width: 100%;">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="dashboard-header fade-in">
+            <div>
+                <h1>Movimientos</h1>
+                <p>Registra tus ingresos y gastos diarios</p>
+            </div>
+            <button id="openModalBtn" class="btn btn-primary">+ Nuevo Movimiento</button>
+        </header>
+
+        <section class="transaction-history fade-in">
+            <div id="transactionList" class="glass transaction-list-full">
+                <div class="loader">Cargando movimientos...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for New Transaction -->
+    <div id="transactionModal" class="modal">
+        <div class="glass modal-content fade-in" style="max-width: 600px;">
+            <span class="close">&times;</span>
+            <h2 style="margin-bottom: 20px;">Registrar Movimiento</h2>
+            <form id="transactionForm">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="INGRESO">INGRESO</option>
+                            <option value="GASTO" selected>GASTO</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="categoriaId">Categoría</label>
+                        <select id="categoriaId" required>
+                            <option value="">Cargando categorías...</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="beneficiarioId">Beneficiario</label>
+                        <select id="beneficiarioId" required>
+                            <option value="">Cargando beneficiarios...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="monto">Monto</label>
+                        <input type="number" id="monto" required min="1" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label for="cuentaId">Cuenta ID (Opcional)</label>
+                        <input type="number" id="cuentaId" value="1" readonly>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="descripcion">Descripción</label>
+                    <input type="text" id="descripcion" required placeholder="Ej. Compra de víveres, Pago de nómina...">
+                </div>
+
+                <div id="modalError" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Registrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/movimientos.js"></script>
+</body>
+
+</html>

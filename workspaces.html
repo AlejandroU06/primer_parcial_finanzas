@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccionar Workspace - Finanzas</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/workspaces.css">
+    <script src="js/api.js"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <header class="fade-in">
+            <h1>Mis Workspaces</h1>
+            <p>Selecciona un espacio de trabajo para continuar</p>
+        </header>
+
+        <div id="workspaceList" class="workspace-grid fade-in">
+            <!-- Workspaces will be loaded here -->
+            <div class="loader">Cargando espacios de trabajo...</div>
+        </div>
+
+        <div id="errorMessage" class="error-msg"></div>
+
+        <div class="auth-footer fade-in">
+            <button onclick="auth.logout()" class="btn btn-outline">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <script src="js/workspaces.js"></script>
+</body>
+
+</html>

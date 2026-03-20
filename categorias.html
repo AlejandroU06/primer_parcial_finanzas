@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Finanzas</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/categorias.css">
+    <script src="js/api.js"></script>
+</head>
+
+<body>
+    <nav class="glass sidebar">
+        <div class="nav-logo">
+            <h2>FINANZAS</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i>📊</i> Inicio</a></li>
+            <li><a href="categorias.html" class="active"><i>🏷️</i> Categorías</a></li>
+            <li><a href="beneficiarios.html"><i>👥</i> Beneficiarios</a></li>
+            <li><a href="movimientos.html"><i>💸</i> Movimientos</a></li>
+        </ul>
+        <div class="nav-footer">
+            <p id="activeWorkspace" class="workspace-name">Workspace #0</p>
+            <button onclick="auth.logout()" class="btn btn-outline" style="width: 100%;">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="dashboard-header fade-in">
+            <div>
+                <h1>Gestión de Categorías</h1>
+                <p>Crea categorías para clasificar tus movimientos</p>
+            </div>
+            <button id="openModalBtn" class="btn btn-primary">+ Nueva Categoría</button>
+        </header>
+
+        <section class="category-grid fade-in">
+            <div id="categoryList" class="category-list">
+                <div class="loader">Cargando categorías...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for New Category -->
+    <div id="categoryModal" class="modal">
+        <div class="glass modal-content fade-in">
+            <span class="close">&times;</span>
+            <h2 style="margin-bottom: 20px;">Nueva Categoría</h2>
+            <form id="categoryForm">
+                <div class="input-group">
+                    <label for="catNombre">Nombre de la Categoría</label>
+                    <input type="text" id="catNombre" required placeholder="Ej. Alimentación, Salario...">
+                </div>
+                <div class="input-group">
+                    <label for="catTipo">Tipo</label>
+                    <select id="catTipo" required>
+                        <option value="INGRESO">INGRESO</option>
+                        <option value="GASTO" selected>GASTO</option>
+                    </select>
+                </div>
+                <div id="modalError" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Categoría</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/categorias.js"></script>
+</body>
+
+</html>

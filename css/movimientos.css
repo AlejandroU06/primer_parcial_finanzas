@@ -1,0 +1,53 @@
+.transaction-list-full {
+    padding: 0;
+    overflow: hidden;
+}
+
+.transaction-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.transaction-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.transaction-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .transaction-header {
+        display: none;
+    }
+
+    .transaction-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .transaction-monto {
+        grid-column: 2;
+        text-align: right;
+    }
+}
